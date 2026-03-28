@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<!--
+    PHPUnit configuration for Wink Travel extension functional tests.
+
+    Functional tests require a running database. By default SQLite is used via
+    the TYPO3 testing framework. Set TYPO3_DB_DRIVER=pdo_mysql (and related
+    TYPO3_DB_* env vars) to run against MySQL/MariaDB instead.
+
+    Run with:
+        vendor/bin/phpunit -c Build/phpunit/FunctionalTests.xml
+
+    Or via Composer script:
+        composer test:functional
+-->
+<phpunit
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="../../.Build/vendor/phpunit/phpunit/phpunit.xsd"
+    bootstrap="../../.Build/vendor/typo3/testing-framework/Resources/Core/Build/FunctionalTestsBootstrap.php"
+    cacheDirectory=".Build/.phpunit.cache"
+    displayDetailsOnTestsThatTriggerErrors="true"
+    displayDetailsOnTestsThatTriggerNotices="true"
+    displayDetailsOnTestsThatTriggerWarnings="true"
+    displayDetailsOnTestsThatTriggerDeprecations="true"
+    failOnRisky="true"
+    failOnWarning="true"
+>
+    <testsuites>
+        <testsuite name="Functional">
+            <directory>../../Tests/Functional/</directory>
+        </testsuite>
+    </testsuites>
+
+    <source>
+        <include>
+            <directory suffix=".php">../../Classes/</directory>
+        </include>
+        <exclude>
+            <directory>../../.Build/</directory>
+        </exclude>
+    </source>
+
+    <coverage>
+        <report>
+            <html outputDirectory="../../.Build/coverage/functional/html"/>
+            <clover outputFile="../../.Build/coverage/functional/clover.xml"/>
+        </report>
+    </coverage>
+
+    <php>
+        <ini name="error_reporting" value="30711"/>
+        <ini name="display_errors" value="1"/>
+        <ini name="display_startup_errors" value="1"/>
+        <ini name="log_errors_max_len" value="10240"/>
+        <ini name="date.timezone" value="Europe/London"/>
+        <!-- Override these environment variables for CI or local MySQL: -->
+        <!-- <env name="TYPO3_DB_DRIVER" value="pdo_mysql"/> -->
+        <!-- <env name="TYPO3_DB_HOST" value="127.0.0.1"/> -->
+        <!-- <env name="TYPO3_DB_PORT" value="3306"/> -->
+        <!-- <env name="TYPO3_DB_NAME" value="typo3_test"/> -->
+        <!-- <env name="TYPO3_DB_USERNAME" value="root"/> -->
+        <!-- <env name="TYPO3_DB_PASSWORD" value=""/> -->
+    </php>
+</phpunit>

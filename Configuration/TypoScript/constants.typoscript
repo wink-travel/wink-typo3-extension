@@ -1,0 +1,32 @@
+# Wink Travel — TypoScript Constants
+# These can be overridden per site or page tree in the TYPO3 backend
+# (Template → Constants editor).
+
+plugin.tx_wink {
+    settings {
+        # cat=Wink Travel/environment/10; type=options[production,staging]; label=Environment: Select production or staging CDN
+        environment = production
+
+        # cat=Wink Travel/api/10; type=string; label=Client ID: OAuth2 client ID from Wink Travel dashboard
+        clientId =
+
+        # cat=Wink Travel/api/20; type=string; label=Client Secret: OAuth2 client secret from Wink Travel dashboard
+        clientSecret =
+
+        # cat=Wink Travel/display/10; type=boolean; label=Load CDN assets: Inject CDN script and stylesheet on every page
+        loadCdnAssets = 1
+
+        # cat=Wink Travel/display/20; type=boolean; label=Load app-loader: Inject <wink-app-loader> on every page
+        loadAppLoader = 1
+    }
+    view {
+        # cat=Wink Travel/view/10; type=string; label=Template root path
+        templateRootPath = EXT:wink/Resources/Private/Templates/
+
+        # cat=Wink Travel/view/20; type=string; label=Partial root path
+        partialRootPath = EXT:wink/Resources/Private/Partials/
+
+        # cat=Wink Travel/view/30; type=string; label=Layout root path
+        layoutRootPath = EXT:wink/Resources/Private/Layouts/
+    }
+}

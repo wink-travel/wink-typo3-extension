@@ -1,0 +1,158 @@
+# Wink Travel — TypoScript Setup
+# Include this static template via: Template → Edit whole template record → Includes tab
+# or in your site package TypoScript: @import 'EXT:wink/Configuration/TypoScript/setup.typoscript'
+
+plugin.tx_wink {
+    view {
+        templateRootPaths {
+            0 = EXT:wink/Resources/Private/Templates/
+            1 = {$plugin.tx_wink.view.templateRootPath}
+        }
+        partialRootPaths {
+            0 = EXT:wink/Resources/Private/Partials/
+            1 = {$plugin.tx_wink.view.partialRootPath}
+        }
+        layoutRootPaths {
+            0 = EXT:wink/Resources/Private/Layouts/
+            1 = {$plugin.tx_wink.view.layoutRootPath}
+        }
+    }
+
+    settings {
+        environment = {$plugin.tx_wink.settings.environment}
+        clientId = {$plugin.tx_wink.settings.clientId}
+        clientSecret = {$plugin.tx_wink.settings.clientSecret}
+        loadCdnAssets = {$plugin.tx_wink.settings.loadCdnAssets}
+        loadAppLoader = {$plugin.tx_wink.settings.loadAppLoader}
+
+        # Derived CDN base URL — do not override directly; set `environment` instead
+        cdnBaseUrl = https://elements.wink.travel
+    }
+}
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Inject CDN assets + app-loader into every page via page.headerData /
+# page.bodyTagAdd when loadCdnAssets is enabled.
+# The COA object is condition-guarded so editors can disable it per page tree.
+# ─────────────────────────────────────────────────────────────────────────────
+
+["{$plugin.tx_wink.settings.environment}" == "staging"]
+    plugin.tx_wink.settings.cdnBaseUrl = https://staging-elements.wink.travel
+[END]
+
+["{$plugin.tx_wink.settings.loadCdnAssets}" == "1"]
+    page {
+        # Stylesheet — loaded in <head> before any custom CSS so sites can override
+        includeCSS {
+            wink-elements = {$plugin.tx_wink.settings.cdnBaseUrl}/wink-elements.css
+            wink-elements {
+                media = all
+                forceOnTop = 1
+                disableCompression = 1
+            }
+        }
+
+        # ES-module bundle — type="module" deferred automatically by browser
+        includeJSFooterlibs {
+            wink-elements = {$plugin.tx_wink.settings.cdnBaseUrl}/wink-elements.esm.js
+            wink-elements {
+                type = module
+                disableCompression = 1
+                forceOnTop = 1
+            }
+        }
+
+        # Fallback non-module bundle for older browsers
+        includeJSFooterlibs {
+            wink-elements-nomodule = {$plugin.tx_wink.settings.cdnBaseUrl}/wink-elements.js
+            wink-elements-nomodule {
+                attributes = nomodule
+                disableCompression = 1
+            }
+        }
+    }
+[END]
+
+["{$plugin.tx_wink.settings.loadAppLoader}" == "1"]
+    # Inject <wink-app-loader client-id="..."> at the end of <body>
+    # The client ID is rendered via a COA TEXT object so it can be set from constants.
+    page.footerData {
+        800 = COA
+        800 {
+            10 = TEXT
+            10.value = <wink-app-loader client-id="
+            20 = TEXT
+            20.data = GP:plugin|tx_wink|settings|clientId
+            20.ifEmpty.data = TSFE:rootLine.0.uid
+            20.override = {$plugin.tx_wink.settings.clientId}
+            30 = TEXT
+            30.value = "></wink-app-loader>
+        }
+    }
+[END]
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Content element rendering via Extbase / Fluid
+# ─────────────────────────────────────────────────────────────────────────────
+
+tt_content {
+    wink_WinkContent =< lib.contentElement
+    wink_WinkContent {
+        templateName = WinkContent
+        templateRootPaths {
+            0 = EXT:wink/Resources/Private/Templates/
+            1 = {$plugin.tx_wink.view.templateRootPath}
+        }
+        dataProcessing {
+            10 = WinkTravel\Wink\DataProcessing\WinkLayoutProcessor
+            10 {
+                as = winkLayouts
+            }
+        }
+    }
+
+    wink_WinkLookup =< lib.contentElement
+    wink_WinkLookup {
+        templateName = WinkLookup
+        templateRootPaths {
+            0 = EXT:wink/Resources/Private/Templates/
+            1 = {$plugin.tx_wink.view.templateRootPath}
+        }
+    }
+
+    wink_WinkSearch =< lib.contentElement
+    wink_WinkSearch {
+        templateName = WinkSearch
+        templateRootPaths {
+            0 = EXT:wink/Resources/Private/Templates/
+            1 = {$plugin.tx_wink.view.templateRootPath}
+        }
+    }
+
+    wink_WinkAccount =< lib.contentElement
+    wink_WinkAccount {
+        templateName = WinkAccount
+        templateRootPaths {
+            0 = EXT:wink/Resources/Private/Templates/
+            1 = {$plugin.tx_wink.view.templateRootPath}
+        }
+    }
+
+    wink_WinkItinerary =< lib.contentElement
+    wink_WinkItinerary {
+        templateName = WinkItinerary
+        templateRootPaths {
+            0 = EXT:wink/Resources/Private/Templates/
+            1 = {$plugin.tx_wink.view.templateRootPath}
+        }
+    }
+
+    wink_WinkCart =< lib.contentElement
+    wink_WinkCart {
+        templateName = WinkCart
+        templateRootPaths {
+            0 = EXT:wink/Resources/Private/Templates/
+            1 = {$plugin.tx_wink.view.templateRootPath}
+        }
+    }
+}

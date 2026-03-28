@@ -1,0 +1,49 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+
+<!--
+    WinkContent template
+    Renders <wink-content-loader> with the layout type and inventory ID
+    supplied via the FlexForm (available through {winkSettings}).
+
+    The DataProcessor (WinkLayoutProcessor) populates:
+      {winkSettings.layoutType}
+      {winkSettings.inventoryId}
+      {winkSettings.channelInventoryId}
+      {winkSettings.theme}
+      {winkLayouts}  — list of available layouts fetched from the Wink API
+-->
+
+<f:comment>
+    Only render the component when mandatory settings are provided.
+    Show an editorial hint in preview / backend context instead.
+</f:comment>
+
+<f:if condition="{winkSettings.layoutType} && {winkSettings.inventoryId}">
+    <f:then>
+        <div class="wink-content-element wink-content-loader-wrapper">
+            <wink-content-loader
+                layout="{winkSettings.layoutType}"
+                id="{winkSettings.inventoryId}"
+                <f:if condition="{winkSettings.channelInventoryId}">channel-inventory-id="{winkSettings.channelInventoryId}"</f:if>
+                <f:if condition="{winkSettings.theme}">theme="{winkSettings.theme}"</f:if>
+            ></wink-content-loader>
+        </div>
+    </f:then>
+    <f:else>
+        <f:if condition="{typoScriptFrontendController.context.isBackend}">
+            <div class="wink-backend-notice" style="border:2px dashed #e36923;padding:1rem;background:#fff8f4;">
+                <strong>Wink Content Loader</strong><br />
+                <f:if condition="! {winkSettings.layoutType}">
+                    Please select a <em>Layout Type</em> in the content element settings.<br />
+                </f:if>
+                <f:if condition="! {winkSettings.inventoryId}">
+                    Please enter an <em>Inventory ID</em> in the content element settings.
+                </f:if>
+            </div>
+        </f:if>
+    </f:else>
+</f:if>
+</html>

@@ -1,0 +1,18 @@
+# Test TypoScript — loaded on top of the extension's own static template
+# Sets minimal page configuration needed for frontend rendering tests.
+
+page = PAGE
+page.typeNum = 0
+page.10 = FLUIDTEMPLATE
+page.10 {
+    templateName = Default
+    templateRootPaths {
+        0 = EXT:wink/Tests/Functional/Fixtures/Templates/
+    }
+}
+
+# Ensure CDN assets are loaded in tests
+plugin.tx_wink.settings.loadCdnAssets = 1
+plugin.tx_wink.settings.loadAppLoader = 1
+plugin.tx_wink.settings.clientId = test-client-id
+plugin.tx_wink.settings.environment = production

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" datatype="plaintext" original="messages" date="2025-01-01T00:00:00Z" product-name="wink">
+        <header/>
+        <body>
+            <trans-unit id=".alttitle">
+                <source>Wink Travel</source>
+            </trans-unit>
+            <trans-unit id=".description">
+                <source>Integrates Wink Travel web components into TYPO3 sites.</source>
+            </trans-unit>
+            <trans-unit id=".syntax">
+                <source>Configure Client ID and Client Secret in Admin Tools → Settings → Extension Configuration → wink.</source>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

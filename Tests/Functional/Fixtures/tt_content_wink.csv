@@ -1,0 +1,8 @@
+"uid","pid","CType","hidden","deleted","pi_flexform"
+"1","1","wink_WinkContent","0","0","<?xml version=""1.0"" encoding=""utf-8"" standalone=""yes"" ?><T3FlexForms><data><sheet index=""sDEF""><language index=""lDEF""><field index=""settings.layoutType""><value index=""vDEF"">GUEST_ROOM</value></field><field index=""settings.inventoryId""><value index=""vDEF"">inv-test-123</value></field><field index=""settings.channelInventoryId""><value index=""vDEF""></value></field><field index=""settings.theme""><value index=""vDEF"">dark</value></field></language></sheet></data></T3FlexForms>"
+"2","2","wink_WinkContent","0","0","<?xml version=""1.0"" encoding=""utf-8"" standalone=""yes"" ?><T3FlexForms><data><sheet index=""sDEF""><language index=""lDEF""><field index=""settings.layoutType""><value index=""vDEF"">GUEST_ROOM</value></field><field index=""settings.inventoryId""><value index=""vDEF""></value></field><field index=""settings.channelInventoryId""><value index=""vDEF""></value></field><field index=""settings.theme""><value index=""vDEF""></value></field></language></sheet></data></T3FlexForms>"
+"3","3","wink_WinkLookup","0","0",""
+"4","4","wink_WinkSearch","0","0",""
+"5","5","wink_WinkAccount","0","0",""
+"6","6","wink_WinkItinerary","0","0",""
+"7","7","wink_WinkCart","0","0",""

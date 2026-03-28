@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" datatype="plaintext" original="messages" date="2025-01-01T00:00:00Z" product-name="wink">
+        <header/>
+        <body>
+            <!-- Content element titles and descriptions -->
+            <trans-unit id="tt_content.wink_content.title">
+                <source>Wink: Content Loader</source>
+            </trans-unit>
+            <trans-unit id="tt_content.wink_content.description">
+                <source>Renders a Wink Travel content card for a specific inventory item (room, spa, restaurant, etc.).</source>
+            </trans-unit>
+
+            <trans-unit id="tt_content.wink_lookup.title">
+                <source>Wink: Lookup</source>
+            </trans-unit>
+            <trans-unit id="tt_content.wink_lookup.description">
+                <source>Renders the Wink Travel property lookup widget.</source>
+            </trans-unit>
+
+            <trans-unit id="tt_content.wink_search.title">
+                <source>Wink: Search Button</source>
+            </trans-unit>
+            <trans-unit id="tt_content.wink_search.description">
+                <source>Renders the Wink Travel search button that opens the booking search modal.</source>
+            </trans-unit>
+
+            <trans-unit id="tt_content.wink_account.title">
+                <source>Wink: Account Button</source>
+            </trans-unit>
+            <trans-unit id="tt_content.wink_account.description">
+                <source>Renders the Wink Travel account / sign-in button for travellers.</source>
+            </trans-unit>
+
+            <trans-unit id="tt_content.wink_itinerary.title">
+                <source>Wink: Itinerary Button</source>
+            </trans-unit>
+            <trans-unit id="tt_content.wink_itinerary.description">
+                <source>Renders the Wink Travel itinerary / wish-list button.</source>
+            </trans-unit>
+
+            <trans-unit id="tt_content.wink_cart.title">
+                <source>Wink: Shopping Cart Button</source>
+            </trans-unit>
+            <trans-unit id="tt_content.wink_cart.description">
+                <source>Renders the Wink Travel shopping cart button with item count badge.</source>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

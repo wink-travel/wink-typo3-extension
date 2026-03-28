@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<!--
+    PHPUnit configuration for Wink Travel extension unit tests.
+
+    Run with:
+        vendor/bin/phpunit -c Build/phpunit/UnitTests.xml
+
+    Or via Composer script:
+        composer test:unit
+-->
+<phpunit
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:noNamespaceSchemaLocation="../../.Build/vendor/phpunit/phpunit/phpunit.xsd"
+    bootstrap="../../.Build/vendor/typo3/testing-framework/Resources/Core/Build/UnitTestsBootstrap.php"
+    cacheDirectory=".Build/.phpunit.cache"
+    displayDetailsOnTestsThatTriggerErrors="true"
+    displayDetailsOnTestsThatTriggerNotices="true"
+    displayDetailsOnTestsThatTriggerWarnings="true"
+    displayDetailsOnTestsThatTriggerDeprecations="true"
+    failOnRisky="true"
+    failOnWarning="true"
+>
+    <testsuites>
+        <testsuite name="Unit">
+            <directory>../../Tests/Unit/</directory>
+        </testsuite>
+    </testsuites>
+
+    <source>
+        <include>
+            <directory suffix=".php">../../Classes/</directory>
+        </include>
+        <exclude>
+            <directory>../../.Build/</directory>
+        </exclude>
+    </source>
+
+    <coverage>
+        <report>
+            <html outputDirectory="../../.Build/coverage/unit/html"/>
+            <clover outputFile="../../.Build/coverage/unit/clover.xml"/>
+        </report>
+    </coverage>
+
+    <php>
+        <ini name="error_reporting" value="30711"/>
+        <ini name="display_errors" value="1"/>
+        <ini name="display_startup_errors" value="1"/>
+        <ini name="log_errors_max_len" value="10240"/>
+        <ini name="date.timezone" value="Europe/London"/>
+    </php>
+</phpunit>

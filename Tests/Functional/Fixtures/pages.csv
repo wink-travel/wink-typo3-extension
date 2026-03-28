@@ -1,0 +1,8 @@
+"uid","pid","title","slug","doktype","hidden","deleted"
+"1","0","Home","/","1","0","0"
+"2","1","Missing Inventory ID","/missing-id","1","0","0"
+"3","1","Lookup","/lookup","1","0","0"
+"4","1","Search","/search","1","0","0"
+"5","1","Account","/account","1","0","0"
+"6","1","Itinerary","/itinerary","1","0","0"
+"7","1","Cart","/cart","1","0","0"

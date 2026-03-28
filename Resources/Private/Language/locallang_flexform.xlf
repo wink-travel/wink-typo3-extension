@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2">
+    <file source-language="en" datatype="plaintext" original="messages" date="2025-01-01T00:00:00Z" product-name="wink">
+        <header/>
+        <body>
+            <!-- WinkContent FlexForm labels -->
+            <trans-unit id="flexform.winkContent.layoutType">
+                <source>Layout Type</source>
+            </trans-unit>
+            <trans-unit id="flexform.winkContent.layoutType.please_select">
+                <source>-- Please select --</source>
+            </trans-unit>
+            <trans-unit id="flexform.winkContent.layoutType.GUEST_ROOM">
+                <source>Guest Room</source>
+            </trans-unit>
+            <trans-unit id="flexform.winkContent.layoutType.MEETING_ROOM">
+                <source>Meeting Room</source>
+            </trans-unit>
+            <trans-unit id="flexform.winkContent.layoutType.RESTAURANT">
+                <source>Restaurant</source>
+            </trans-unit>
+            <trans-unit id="flexform.winkContent.layoutType.SPA">
+                <source>Spa</source>
+            </trans-unit>
+            <trans-unit id="flexform.winkContent.layoutType.ACTIVITY">
+                <source>Activity</source>
+            </trans-unit>
+            <trans-unit id="flexform.winkContent.layoutType.ATTRACTION">
+                <source>Attraction</source>
+            </trans-unit>
+            <trans-unit id="flexform.winkContent.layoutType.PLACE">
+                <source>Place</source>
+            </trans-unit>
+            <trans-unit id="flexform.winkContent.layoutType.PROPERTY">
+                <source>Property</source>
+            </trans-unit>
+
+            <trans-unit id="flexform.winkContent.inventoryId">
+                <source>Inventory ID</source>
+            </trans-unit>
+            <trans-unit id="flexform.winkContent.inventoryId.placeholder">
+                <source>e.g. content-abc123</source>
+            </trans-unit>
+
+            <trans-unit id="flexform.winkContent.channelInventoryId">
+                <source>Channel Inventory ID (optional)</source>
+            </trans-unit>
+            <trans-unit id="flexform.winkContent.channelInventoryId.placeholder">
+                <source>e.g. channel-xyz789</source>
+            </trans-unit>
+
+            <trans-unit id="flexform.winkContent.theme">
+                <source>Theme</source>
+            </trans-unit>
+            <trans-unit id="flexform.winkContent.theme.default">
+                <source>Default</source>
+            </trans-unit>
+            <trans-unit id="flexform.winkContent.theme.light">
+                <source>Light</source>
+            </trans-unit>
+            <trans-unit id="flexform.winkContent.theme.dark">
+                <source>Dark</source>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

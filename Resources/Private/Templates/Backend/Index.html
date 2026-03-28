@@ -1,0 +1,217 @@
+<html
+    xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers"
+    xmlns:be="http://typo3.org/ns/TYPO3/CMS/Backend/ViewHelpers"
+    xmlns:core="http://typo3.org/ns/TYPO3/CMS/Core/ViewHelpers"
+    data-namespace-typo3-fluid="true"
+>
+
+<!--
+    Backend module: Wink Travel Configuration
+    Allows integrators to set Client ID, Client Secret, and environment.
+    Also displays the list of available inventory layouts fetched via the API.
+-->
+
+<be:moduleLayout>
+    <f:render section="Content" />
+</be:moduleLayout>
+
+<f:section name="Content">
+    <div class="wink-backend-module">
+
+        <!-- ── Flash messages ────────────────────────────────────────────── -->
+        <f:flashMessages />
+
+        <!-- ── Settings form ─────────────────────────────────────────────── -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h3 class="card-title">Wink Travel — API Configuration</h3>
+            </div>
+            <div class="card-body">
+                <f:form action="index" method="post" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="wink-environment" class="form-label">Environment</label>
+                        <f:form.select
+                            id="wink-environment"
+                            name="environment"
+                            options="{environments}"
+                            value="{config.environment}"
+                            class="form-select"
+                        />
+                        <div class="form-text">
+                            Choose <strong>Production</strong> for live sites (elements.wink.travel)
+                            or <strong>Staging</strong> for testing (staging-elements.wink.travel).
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="wink-client-id" class="form-label">Client ID <span class="text-danger">*</span></label>
+                        <f:form.textfield
+                            id="wink-client-id"
+                            name="clientId"
+                            value="{config.clientId}"
+                            class="form-control"
+                            placeholder="your-client-id"
+                        />
+                        <div class="form-text">
+                            Obtain this from the
+                            <a href="https://extranet.wink.travel" target="_blank" rel="noopener noreferrer">
+                                Wink Travel Extranet
+                            </a> under Settings → API Credentials.
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="wink-client-secret" class="form-label">Client Secret <span class="text-danger">*</span></label>
+                        <f:form.password
+                            id="wink-client-secret"
+                            name="clientSecret"
+                            value="{config.clientSecret}"
+                            class="form-control"
+                            placeholder="••••••••••••••••"
+                        />
+                        <div class="form-text text-warning">
+                            The secret is stored in <code>LocalConfiguration.php</code>.
+                            Do not commit this file to version control.
+                        </div>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <f:form.submit
+                            name="wink_save"
+                            value="Save Settings"
+                            class="btn btn-primary"
+                        />
+                        <button
+                            type="button"
+                            class="btn btn-outline-secondary"
+                            id="wink-verify-btn"
+                            data-verify-url="{be:uri.moduleUrl(moduleName:'wink_verify_credentials')}"
+                        >
+                            Verify Credentials
+                        </button>
+                    </div>
+                    <div id="wink-verify-result" class="mt-2" aria-live="polite"></div>
+                </f:form>
+            </div>
+        </div>
+
+        <!-- ── Available layouts ─────────────────────────────────────────── -->
+        <f:if condition="{config.clientId} && {config.clientSecret}">
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h3 class="card-title">Available Inventory Layouts</h3>
+                </div>
+                <div class="card-body">
+                    <f:if condition="{apiError}">
+                        <f:then>
+                            <div class="alert alert-danger">
+                                <strong>Could not load layouts:</strong> {apiError}
+                            </div>
+                        </f:then>
+                        <f:else>
+                            <f:if condition="{layouts}">
+                                <f:then>
+                                    <table class="table table-striped table-sm">
+                                        <thead>
+                                            <tr>
+                                                <th>Identifier</th>
+                                                <th>Name</th>
+                                                <th>Description</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <f:for each="{layouts}" as="layout">
+                                                <tr>
+                                                    <td><code>{layout.identifier}</code></td>
+                                                    <td>{layout.name}</td>
+                                                    <td>{layout.description}</td>
+                                                </tr>
+                                            </f:for>
+                                        </tbody>
+                                    </table>
+                                </f:then>
+                                <f:else>
+                                    <p class="text-muted">No layouts returned by the API.</p>
+                                </f:else>
+                            </f:if>
+                        </f:else>
+                    </f:if>
+                </div>
+            </div>
+        </f:if>
+
+        <!-- ── Quick-start guide ─────────────────────────────────────────── -->
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Quick-Start Guide</h3>
+            </div>
+            <div class="card-body">
+                <ol>
+                    <li>Enter your <strong>Client ID</strong> and <strong>Client Secret</strong> above and save.</li>
+                    <li>
+                        Include the Wink static TypoScript template in your root template:<br />
+                        <em>Template → Edit whole template record → Includes → Wink Travel Web Components</em>
+                    </li>
+                    <li>
+                        Set the <strong>Client ID</strong> constant in your TypoScript:<br />
+                        <code>plugin.tx_wink.settings.clientId = your-client-id</code>
+                    </li>
+                    <li>Add Wink content elements via the page module (select <em>Special Elements</em>).</li>
+                </ol>
+                <p>
+                    Full documentation:
+                    <a href="https://docs.wink.travel/integrations/typo3" target="_blank" rel="noopener noreferrer">
+                        docs.wink.travel/integrations/typo3
+                    </a>
+                </p>
+            </div>
+        </div>
+
+    </div><!-- /.wink-backend-module -->
+</f:section>
+
+<!-- Inline JS for the "Verify Credentials" button -->
+<f:section name="FooterAssets">
+    <script>
+        (function () {
+            'use strict';
+
+            const btn = document.getElementById('wink-verify-btn');
+            const result = document.getElementById('wink-verify-result');
+
+            if (!btn || !result) {
+                return;
+            }
+
+            btn.addEventListener('click', async function () {
+                btn.disabled = true;
+                result.textContent = 'Verifying…';
+                result.className = 'mt-2 text-muted';
+
+                try {
+                    const url = btn.dataset.verifyUrl;
+                    const response = await fetch(url, {
+                        method: 'GET',
+                        headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                    });
+                    const data = await response.json();
+
+                    if (data.success) {
+                        result.textContent = '✓ ' + data.message;
+                        result.className = 'mt-2 text-success';
+                    } else {
+                        result.textContent = '✗ ' + (data.error || 'Verification failed.');
+                        result.className = 'mt-2 text-danger';
+                    }
+                } catch (err) {
+                    result.textContent = '✗ Network error: ' + err.message;
+                    result.className = 'mt-2 text-danger';
+                } finally {
+                    btn.disabled = false;
+                }
+            });
+        }());
+    </script>
+</f:section>
+
+</html>

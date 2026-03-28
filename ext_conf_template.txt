@@ -1,0 +1,8 @@
+# cat=Wink Travel/api/10; type=string; label=Client ID: OAuth2 client ID from the Wink Travel Extranet (Settings → API Credentials).
+clientId =
+
+# cat=Wink Travel/api/20; type=password; label=Client Secret: OAuth2 client secret. Stored in LocalConfiguration.php — do not commit to version control.
+clientSecret =
+
+# cat=Wink Travel/environment/10; type=options[production,staging]; label=Environment: production uses elements.wink.travel; staging uses staging-elements.wink.travel.
+environment = production

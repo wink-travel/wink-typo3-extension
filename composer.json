@@ -1,0 +1,64 @@
+{
+    "name": "wink2travel/typo3-wink",
+    "description": "Integrates Wink Travel web components (elements.wink.travel) into TYPO3 sites",
+    "type": "typo3-cms-extension",
+    "license": "GPL-2.0-or-later",
+    "authors": [
+        {
+            "name": "Wink Travel",
+            "email": "dev@wink.travel",
+            "role": "Developer"
+        }
+    ],
+    "keywords": [
+        "typo3",
+        "wink",
+        "travel",
+        "web-components",
+        "booking"
+    ],
+    "require": {
+        "php": ">=8.2",
+        "typo3/cms-core": "^13.0",
+        "typo3/cms-backend": "^13.0",
+        "typo3/cms-extbase": "^13.0",
+        "typo3/cms-fluid": "^13.0",
+        "typo3/cms-frontend": "^13.0"
+    },
+    "require-dev": {
+        "typo3/testing-framework": "^8.0",
+        "phpunit/phpunit": "^11.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "WinkTravel\\Wink\\": "Classes/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "WinkTravel\\Wink\\Tests\\": "Tests/"
+        }
+    },
+    "config": {
+        "vendor-dir": ".Build/vendor",
+        "bin-dir": ".Build/bin",
+        "allow-plugins": {
+            "typo3/class-alias-loader": true,
+            "typo3/cms-composer-installers": true
+        }
+    },
+    "extra": {
+        "typo3/cms": {
+            "extension-key": "wink",
+            "web-dir": ".Build/Web"
+        }
+    },
+    "scripts": {
+        "test:unit": ".Build/bin/phpunit -c Build/phpunit/UnitTests.xml",
+        "test:functional": ".Build/bin/phpunit -c Build/phpunit/FunctionalTests.xml",
+        "test": [
+            "@test:unit",
+            "@test:functional"
+        ]
+    }
+}

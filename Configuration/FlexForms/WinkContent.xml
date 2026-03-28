@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    FlexForm for the wink_content content element.
+    Lets the editor select a layout type and provide an inventory ID.
+    The layout drop-down is populated dynamically via the WinkLayoutProcessor
+    which fetches available layouts from the Wink Travel API.
+-->
+<T3DataStructure>
+    <ROOT>
+        <type>array</type>
+        <el>
+            <sheets>
+                <type>array</type>
+                <el>
+                    <sDEF>
+                        <ROOT>
+                            <type>array</type>
+                            <el>
+                                <settings.layoutType>
+                                    <label>LLL:EXT:wink/Resources/Private/Language/locallang_flexform.xlf:flexform.winkContent.layoutType</label>
+                                    <config>
+                                        <type>select</type>
+                                        <renderType>selectSingle</renderType>
+                                        <items>
+                                            <numIndex index="0">
+                                                <numIndex index="0">LLL:EXT:wink/Resources/Private/Language/locallang_flexform.xlf:flexform.winkContent.layoutType.please_select</numIndex>
+                                                <numIndex index="1"></numIndex>
+                                            </numIndex>
+                                            <numIndex index="1">
+                                                <numIndex index="0">LLL:EXT:wink/Resources/Private/Language/locallang_flexform.xlf:flexform.winkContent.layoutType.GUEST_ROOM</numIndex>
+                                                <numIndex index="1">GUEST_ROOM</numIndex>
+                                            </numIndex>
+                                            <numIndex index="2">
+                                                <numIndex index="0">LLL:EXT:wink/Resources/Private/Language/locallang_flexform.xlf:flexform.winkContent.layoutType.MEETING_ROOM</numIndex>
+                                                <numIndex index="1">MEETING_ROOM</numIndex>
+                                            </numIndex>
+                                            <numIndex index="3">
+                                                <numIndex index="0">LLL:EXT:wink/Resources/Private/Language/locallang_flexform.xlf:flexform.winkContent.layoutType.RESTAURANT</numIndex>
+                                                <numIndex index="1">RESTAURANT</numIndex>
+                                            </numIndex>
+                                            <numIndex index="4">
+                                                <numIndex index="0">LLL:EXT:wink/Resources/Private/Language/locallang_flexform.xlf:flexform.winkContent.layoutType.SPA</numIndex>
+                                                <numIndex index="1">SPA</numIndex>
+                                            </numIndex>
+                                            <numIndex index="5">
+                                                <numIndex index="0">LLL:EXT:wink/Resources/Private/Language/locallang_flexform.xlf:flexform.winkContent.layoutType.ACTIVITY</numIndex>
+                                                <numIndex index="1">ACTIVITY</numIndex>
+                                            </numIndex>
+                                            <numIndex index="6">
+                                                <numIndex index="0">LLL:EXT:wink/Resources/Private/Language/locallang_flexform.xlf:flexform.winkContent.layoutType.ATTRACTION</numIndex>
+                                                <numIndex index="1">ATTRACTION</numIndex>
+                                            </numIndex>
+                                            <numIndex index="7">
+                                                <numIndex index="0">LLL:EXT:wink/Resources/Private/Language/locallang_flexform.xlf:flexform.winkContent.layoutType.PLACE</numIndex>
+                                                <numIndex index="1">PLACE</numIndex>
+                                            </numIndex>
+                                            <numIndex index="8">
+                                                <numIndex index="0">LLL:EXT:wink/Resources/Private/Language/locallang_flexform.xlf:flexform.winkContent.layoutType.PROPERTY</numIndex>
+                                                <numIndex index="1">PROPERTY</numIndex>
+                                            </numIndex>
+                                        </items>
+                                        <size>1</size>
+                                    </config>
+                                </settings.layoutType>
+
+                                <settings.inventoryId>
+                                    <label>LLL:EXT:wink/Resources/Private/Language/locallang_flexform.xlf:flexform.winkContent.inventoryId</label>
+                                    <config>
+                                        <type>input</type>
+                                        <size>40</size>
+                                        <max>255</max>
+                                        <eval>trim</eval>
+                                        <placeholder>LLL:EXT:wink/Resources/Private/Language/locallang_flexform.xlf:flexform.winkContent.inventoryId.placeholder</placeholder>
+                                    </config>
+                                </settings.inventoryId>
+
+                                <settings.channelInventoryId>
+                                    <label>LLL:EXT:wink/Resources/Private/Language/locallang_flexform.xlf:flexform.winkContent.channelInventoryId</label>
+                                    <config>
+                                        <type>input</type>
+                                        <size>40</size>
+                                        <max>255</max>
+                                        <eval>trim</eval>
+                                        <placeholder>LLL:EXT:wink/Resources/Private/Language/locallang_flexform.xlf:flexform.winkContent.channelInventoryId.placeholder</placeholder>
+                                    </config>
+                                </settings.channelInventoryId>
+
+                                <settings.theme>
+                                    <label>LLL:EXT:wink/Resources/Private/Language/locallang_flexform.xlf:flexform.winkContent.theme</label>
+                                    <config>
+                                        <type>select</type>
+                                        <renderType>selectSingle</renderType>
+                                        <items>
+                                            <numIndex index="0">
+                                                <numIndex index="0">LLL:EXT:wink/Resources/Private/Language/locallang_flexform.xlf:flexform.winkContent.theme.default</numIndex>
+                                                <numIndex index="1"></numIndex>
+                                            </numIndex>
+                                            <numIndex index="1">
+                                                <numIndex index="0">LLL:EXT:wink/Resources/Private/Language/locallang_flexform.xlf:flexform.winkContent.theme.light</numIndex>
+                                                <numIndex index="1">light</numIndex>
+                                            </numIndex>
+                                            <numIndex index="2">
+                                                <numIndex index="0">LLL:EXT:wink/Resources/Private/Language/locallang_flexform.xlf:flexform.winkContent.theme.dark</numIndex>
+                                                <numIndex index="1">dark</numIndex>
+                                            </numIndex>
+                                        </items>
+                                        <size>1</size>
+                                    </config>
+                                </settings.theme>
+                            </el>
+                        </ROOT>
+                    </sDEF>
+                </ROOT>
+            </el>
+        </sheets>
+    </ROOT>
+</T3DataStructure>
